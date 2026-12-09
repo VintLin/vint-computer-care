@@ -1,116 +1,60 @@
-# Computer Care Skills（コンピューターケアスキル）
+<p align="right">
+  <a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <strong>日本語</strong>
+</p>
 
-[中文](README.md) | [English](README.en.md) | **日本語**
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="vint-computer-care：ローカル PC の診断・クリーンアップ・パス変換・安全な自動化のための 9 つの Agent Skills">
+</p>
 
-ローカルコンピューターの管理・メンテナンス・自動化のためのスキル群です。診断、修復、クリーンアップ、パス処理、ワークステーション調整、プロセス監視、ファイル監視などに対応し、macOS / Windows / Linux で動作します。
+<p align="center">
+  <a href="./skills"><img src="https://img.shields.io/badge/Agent_Skills-9_modules-2563EB?style=flat-square" alt="9 Agent Skills"></a>
+  <img src="https://img.shields.io/badge/platform-macOS_%7C_Windows_%7C_Linux-16A34A?style=flat-square" alt="macOS Windows Linux">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F172A?style=flat-square" alt="MIT License"></a>
+</p>
 
-基本原則：まず診断し、それから提案する。まず読み取り専用のチェックを行い、その後で元に戻せる最小限の変更を実行する。ファイル削除、システム設定の変更、プロセス停止、ネットワーク設定、常駐型の自動化を行う場合は、最初に範囲・リスク・ロールバック方法・検証手順を明示します。
+macOS・Windows・Linux 向けのローカル PC 診断、ストレージ整理、パス変換、ワークステーション調整、安全な自動化をまとめた再利用可能な Agent Skills 集です。
 
-## スキル構成
+## 主な機能
 
-```
-Computer Care
-├─ 診断と修復      ─── computer-health    network-optimize    permissions-fix
-├─ クリーンアップ  ─── storage-clean      path-convert        desktop-tune
-├─ 監視と自動化    ─── processes-monitor  folder-watch
-└─ Codex 自己管理  ─── codex-optimize
-```
+| カテゴリ | Skill | 役割 |
+| :--- | :--- | :--- |
+| **診断・修復** | [`computer-health`](./skills/computer-health/SKILL.md) | CPU・メモリ・Swap・ディスク I/O・温度・コンテナ負荷の再現可能な診断レポート |
+| **診断・修復** | [`network-optimize`](./skills/network-optimize/SKILL.md) | 遅延・パケットロス・DNS・MTU・VPN/プロキシ競合の調査 |
+| **診断・修復** | [`permissions-fix`](./skills/permissions-fix/SKILL.md) | macOS TCC・フルディスクアクセス・サンドボックス権限の復旧 |
+| **整理・調整** | [`storage-clean`](./skills/storage-clean/SKILL.md) | キャッシュ・Docker/WSL・OS ログの安全なディスク回収 |
+| **整理・調整** | [`path-convert`](./skills/path-convert/SKILL.md) | Windows UNC・macOS `smb://`・`/Volumes` パスの相互変換 |
+| **整理・調整** | [`desktop-tune`](./skills/desktop-tune/SKILL.md) | 常時給電 macOS のスリープ・USB/オーディオ安定化と充電制御 |
+| **監視・自動化** | [`processes-monitor`](./skills/processes-monitor/SKILL.md) | 長時間ジョブ・ビルド・サービスのハートビート死活監視 |
+| **監視・自動化** | [`folder-watch`](./skills/folder-watch/SKILL.md) | フォルダ変更をトリガーにしたコマンド実行・バックアップ・通知 |
+| **自己メンテナンス** | [`codex-optimize`](./skills/codex-optimize/SKILL.md) | ローカル `.codex` ログ・Worktree 整理と SQLite/JSONL 整合性維持 |
 
-## インストール
+## クイックスタート
 
 ```bash
-npx skills add VintLin/computer-care-skills
+npx skills add VintLin/vint-computer-care
 ```
-
-インストール可能なスキルの一覧：
 
 ```bash
-npx skills add VintLin/computer-care-skills --list
+npx skills add VintLin/vint-computer-care --list
+npx skills add VintLin/vint-computer-care --skill computer-health
 ```
 
-単一スキルのみインストール：
+## アーキテクチャと境界
 
-```bash
-npx skills add VintLin/computer-care-skills --skill computer-health
-```
+- **読み取り専用の診断を優先**：まず現状を確認し、ロールバック可能な最小変更のみを提案します。
+- **高リスク操作の事前確認**：削除・システム設定変更・プロセス終了・常駐自動化の前には、範囲・リスク・ロールバック手順・検証方法を明示します。
+- 変更履歴と詳細は [`CHANGELOG.md`](./CHANGELOG.md) と [`skills/`](./skills) を参照してください。
 
-## スキル一覧
+## Star History
 
-### 診断と修復
-
-| スキル | 目的 | 主なユースケース |
-| --- | --- | --- |
-| `computer-health` | パソコンのヘルスチェックとパフォーマンス診断 | 動作が遅い、メモリ負荷が高い、スワップ/ページファイルの肥大化、CPU飽和、サーマルスロットリング、ディスクI/O、コードのベンチマーク/プロファイリング（macOS / Windows / Linux） |
-| `network-optimize` | ネットワーク診断と最適化 | 通信速度低下、高レイテンシ、パケットロス、DNS遅延、Wi-Fi/イーサネット、MTU、VPN/プロキシ/TUNの競合（macOS / Windows / Linux） |
-| `permissions-fix` | macOSの権限修復 | Operation not permittedエラー、フルディスクアクセス、TCC権限の不整合、バックグラウンドタスクの権限拒否 |
-
-### クリーンアップとメンテナンス
-
-| スキル | 目的 | 主なユースケース |
-| --- | --- | --- |
-| `storage-clean` | ストレージのクリーンアップ | ディスク容量不足、キャッシュの肥大化、ダウンロードフォルダの整理、Docker/Podman/WSLの占有、パッケージマネージャーのキャッシュ（macOS / Windows / Linux） |
-| `path-convert` | クロスプラットフォームのパス変換 | Windows UNC ↔ macOS smb://、/Volumes パス、パスを開く、ファイル一覧 |
-| `desktop-tune` | macOSワークステーションの調整 | 常時給電、バッテリー寿命、スリープ/復帰の異常、USB/オーディオデバイスの切断、ディスプレイのスリープ |
-
-### 監視と自動化
-
-| スキル | 目的 | 主なユースケース |
-| --- | --- | --- |
-| `processes-monitor` | 長時間プロセスの監視 | バックグラウンドのコマンド・スクリプト・ビルド・ダウンロードのハートビート、ログ、タイムアウト、状態判定 |
-| `folder-watch` | フォルダ変更の自動化 | ディレクトリの監視、変更時のコマンド実行、ローカルサービスの再起動、バックアップや通知のトリガー |
-
-### Codex 自己管理
-
-| スキル | 目的 | 主なユースケース |
-| --- | --- | --- |
-| `codex-optimize` | Codexのローカル状態メンテナンス | `.codex` セッション・ログ・ワークツリー・設定の肥大化解消、スレッドメタデータの肥大化解消、プロバイダーメタデータの同期 |
-
-## 使い方
-
-インストール後、直面している問題をそのまま説明するだけです：
-
-```text
-Macのディスク容量がもう少しでいっぱいです。安全に削除できるものを探してください。
-```
-
-```text
-\\server\share\project を macOS Finder で開けるパスに変換してください。
-```
-
-```text
-VPN接続中はブラウザが遅いのに、ターミナルのcurlは普通です。診断してください。
-```
-
-```text
-Macのメモリがいっぱいに見えて、コードの実行も遅いです。ヘルスチェックしてボトルネックを見つけてください。
-```
-
-```text
-ダウンロードフォルダを監視して、新しいファイルが来たらスクリプトを実行してください。
-```
-
-## 動作の仕組み
-
-すべてのスキルは同じ処理フローに従います：
-
-1. 症状、環境、パス、エラーメッセージ、メトリクスを収集する。
-2. まず読み取り専用の診断を実行し、システム変更やファイル削除はまだ行わない。
-3. 候補となる操作をリスクでランク付けし、推奨する理由・非推奨の理由を説明する。
-4. 影響の大きい操作については、事前に目的と範囲を確認する。
-5. 実行後、同じ指標やコマンドで結果を検証する。
-6. 結論、原因、リスク、次のステップ、ロールバック手順を出力する。
-
-## 安全の境界線
-
-明示的に目的と範囲が確認されない限り、これらのスキルはデフォルトで以下を実行しません：
-
-- ユーザーファイルの削除、ゴミ箱を空にする、不可逆な一括削除。
-- プロセスの停止、サービスの再起動、ソフトウェアのアンインストール、常駐タスクの改変。
-- DNS、MTU、ルート、VPN、プロキシ、システムネットワークサービスの変更。
-- macOS TCC権限のリセット、権限データベースの編集、システム保護のバイパス。
-- 影響の大きいクリーンアップ（Docker全体のprune、モデルキャッシュの削除、ツールチェーンの削除）。
-- セキュリティ監視、フォレンジック監視、不正アクセスを目的とした自動化の構築。
+<a href="https://www.star-history.com/#VintLin/vint-computer-care&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=VintLin/vint-computer-care&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=VintLin/vint-computer-care&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=VintLin/vint-computer-care&type=Date" />
+ </picture>
+</a>
 
 ## ライセンス
 
-MIT License。[LICENSE](LICENSE) を参照してください。
+[MIT](./LICENSE)
